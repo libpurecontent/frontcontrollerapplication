@@ -2857,9 +2857,9 @@ class frontControllerApplication
 			
 			# Insert/update the data; insert with ON DUPLICATE KEY is not used due to incompatibility with PostgreSQL
 			if ($alreadyPresent) {
-				$this->databaseConnection->update ($dataPool, $this->settings['settingsTable'], $result, array ('id' => 1));
+				$this->databaseConnection->update ($this->settings['database'], $this->settings['settingsTable'], $result, array ('id' => 1));
 			} else {
-				$this->databaseConnection->insert ($dataPool, $this->settings['settingsTable'], $result);
+				$this->databaseConnection->insert ($this->settings['database'], $this->settings['settingsTable'], $result);
 			}
 			
 			# Confirm success
